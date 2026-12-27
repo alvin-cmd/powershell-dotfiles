@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="22" viewBox="0 0 54 22">
+  <title>Tip</title>
+  <style>
+    svg { color: #74c7ec }
+    @media (prefers-color-scheme: light) { svg { color: #126383 } }
+  </style>
+  <path d="M9 18h6m-5 3h4M8 15c0-3-3-3.5-3-7a7 7 0 0 1 14 0c0 3.5-3 4-3 7H8Z" transform="translate(0 1) scale(.83)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="27" y="16.5" fill="currentColor" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600">Tip</text>
+</svg>

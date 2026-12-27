@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="36" viewBox="0 0 136 36">
+  <title>Larp mode</title>
+  <rect x=".5" y=".5" width="135" height="35" rx="5" fill="#20252e" stroke="#484f5b"/>
+  <g transform="translate(21 9) scale(.75)" fill="none" stroke="#74c7ec" stroke-width="1.8">
+    <circle cx="12" cy="12" r="10"/>
+    <ellipse cx="12" cy="12" rx="4.3" ry="10"/>
+    <path d="M2 12h20"/>
+  </g>
+  <text x="81" y="23" text-anchor="middle" fill="#f6f7fa" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">Larp mode</text>
+</svg>
