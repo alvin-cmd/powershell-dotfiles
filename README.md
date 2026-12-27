@@ -23,7 +23,9 @@
 
 Open [PowerShell-Dotfiles-Setup.exe](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest/download/PowerShell-Dotfiles-Setup.exe) and choose **Recommended** for the prompt, globe, font and acrylic blur. Choose **Custom** to pick individual tools. Review the changes, select **Install** and reopen Windows Terminal.
 
-Setup uses WinGet for missing tools and backs up files it replaces. No Git checkout is required. The installer is unsigned. [Release notes and checksum](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest)
+Setup uses WinGet for missing tools and backs up files it replaces. No Git checkout is required.
+
+Windows shows **Unknown publisher** for v0.1.0. [Verify the download](docs/setup.md#verify-the-download) · [Code signing policy](docs/setup.md#code-signing-policy)
 
 ## Manual install
 

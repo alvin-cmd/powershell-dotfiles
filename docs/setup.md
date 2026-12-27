@@ -12,6 +12,28 @@ The wizard runs on Windows 10 and 11 with .NET Framework 4.8. The dotfiles are i
 
 ![Windows setup with the recommended and custom installation options](images/setup.png)
 
+## Verify the download
+
+Version 0.1.0 has no Windows Authenticode signature. SmartScreen may show **Unknown publisher**. You can [install from source](manual.md) without running the executable.
+
+The [signed release record](https://github.com/alvin-cmd/powershell-dotfiles/attestations/87294129) lists the SHA-256 hashes of the installer and checksum file. To check your copy, open PowerShell in the download folder and compare the result with the installer hash in that record.
+
+```powershell
+Get-FileHash .\PowerShell-Dotfiles-Setup.exe -Algorithm SHA256
+```
+
+With the [GitHub CLI](https://cli.github.com/) you can also verify the signature on the release record and check the file in one command.
+
+```powershell
+gh attestation verify .\PowerShell-Dotfiles-Setup.exe `
+  --repo alvin-cmd/powershell-dotfiles `
+  --predicate-type https://in-toto.io/attestation/release/v0.1 `
+  --signer-workflow alvin-cmd/powershell-dotfiles/.github/workflows/attest-release.yml `
+  --source-ref refs/heads/main
+```
+
+If the hash differs or verification fails, stop and check the [release page](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest) before running setup.
+
 ## Manage your installation
 
 Run the wizard again to manage an existing installation. Use one installation method per Windows account.
@@ -48,3 +70,13 @@ If a write fails, setup attempts to roll back earlier writes. Close any editors 
 If Terminal settings have changed since installation, uninstall restores only the settings the wizard still controls. To reconnect an earlier manual checkout, rerun [the manual installation command](manual.md#2-link-your-profile).
 
 Setup leaves PowerShell execution policies unchanged. If your organization restricts startup scripts, check [PowerShell’s execution policy documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) or contact your administrator.
+
+## Code signing policy
+
+[@alvin-cmd](https://github.com/alvin-cmd) maintains the installer, reviews contributions and approves releases. The [release workflow](../.github/workflows/attest-release.yml) uses Sigstore to sign a record of the published files after checking them against the reviewed installer hash. This verifies file integrity independently of Windows publisher verification.
+
+The [Windows signing workflow](../installer/README.md#windows-signing) is prepared for [SignPath.io](https://signpath.io/) and a certificate from the [SignPath Foundation](https://signpath.org/). The project has no approved certificate yet. Windows signing requires a separate approval for each release.
+
+### Privacy
+
+The wizard stores settings and backups locally and sends no analytics. It calls WinGet to download packages you approve and opens external links in your browser when you select them. [Microsoft’s privacy statement](https://privacy.microsoft.com/privacystatement) covers Microsoft services. Each installed tool has its own privacy policy.
