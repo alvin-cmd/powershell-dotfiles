@@ -6,13 +6,13 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repoRoot = $PSScriptRoot
+$configRoot = Join-Path $PSScriptRoot 'config'
 $fastfetchConfig = if ($Larp) { 'larp.jsonc' } else { 'config.jsonc' }
 $links = @{
-    (Join-Path $repoRoot 'PowerShell\Microsoft.PowerShell_profile.ps1') = $PROFILE.CurrentUserCurrentHost
-    (Join-Path $repoRoot ".config\fastfetch\$fastfetchConfig") = (Join-Path $HOME '.config\fastfetch\config.jsonc')
-    (Join-Path $repoRoot '.config\fastfetch\earth.txt') = (Join-Path $HOME '.config\fastfetch\earth.txt')
-    (Join-Path $repoRoot '.config\oh-my-posh\star.omp.json') = (Join-Path $HOME '.config\oh-my-posh\star.omp.json')
+    (Join-Path $configRoot 'Microsoft.PowerShell_profile.ps1') = $PROFILE.CurrentUserCurrentHost
+    (Join-Path $configRoot "fastfetch\$fastfetchConfig") = (Join-Path $HOME '.config\fastfetch\config.jsonc')
+    (Join-Path $configRoot 'fastfetch\earth.txt') = (Join-Path $HOME '.config\fastfetch\earth.txt')
+    (Join-Path $configRoot 'oh-my-posh\star.omp.json') = (Join-Path $HOME '.config\oh-my-posh\star.omp.json')
 }
 
 foreach ($source in $links.Keys) {
@@ -40,5 +40,5 @@ foreach ($source in $links.Keys) {
 }
 
 if (-not $SkipTerminalAppearance) {
-    & (Join-Path $repoRoot 'WindowsTerminal\Set-Acrylic.ps1')
+    & (Join-Path $PSScriptRoot 'installer\Set-Acrylic.ps1')
 }

@@ -8,5 +8,5 @@ Thumbs.db
 Desktop.ini
 
 # Local Windows installer builds and test fixtures
-/Setup/obj/
-/Setup/bin/
+/installer/obj/
+/installer/bin/

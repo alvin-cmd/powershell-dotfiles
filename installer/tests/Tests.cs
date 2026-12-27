@@ -18,7 +18,7 @@ namespace Dotfiles
     internal static class Tests
     {
         private static readonly string Root = Path.GetFullPath("obj");
-        private static readonly string Run = Path.Combine(Root, "tests-" + Guid.NewGuid().ToString("N"));
+        private static readonly string Run = Path.Combine(Path.GetTempPath(), "ps-dotfiles-" + Guid.NewGuid().ToString("N"));
         private static int passed;
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -61,6 +61,7 @@ namespace Dotfiles
                 return 0;
             }
             catch (Exception ex) { Console.Error.WriteLine(ex.ToString()); return 1; }
+            finally { if (Directory.Exists(Run)) Directory.Delete(Run, true); }
         }
 
         private static void Check(bool success, string label)
