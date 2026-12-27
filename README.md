@@ -8,17 +8,17 @@
 </p>
 
 <p align="center">
-  <a href="#install"><picture>
+  <a href="https://github.com/alvin-cmd/powershell-dotfiles/releases/latest/download/PowerShell-Dotfiles-Setup.exe"><picture>
     <source media="(min-width: 440px) and (max-width: 610px)" srcset="assets/links/install.svg 0.7x">
-    <img src="assets/links/install.svg" alt="Install">
+    <img src="assets/links/install.svg" alt="Download setup for Windows">
+  </picture></a>
+  <a href="#manual-install"><picture>
+    <source media="(min-width: 440px) and (max-width: 610px)" srcset="assets/links/manual.svg 0.7x">
+    <img src="assets/links/manual.svg" alt="Manual install">
   </picture></a>
   <a href="#shell-tools"><picture>
     <source media="(min-width: 440px) and (max-width: 610px)" srcset="assets/links/tools.svg 0.7x">
     <img src="assets/links/tools.svg" alt="Shell tools">
-  </picture></a>
-  <a href="#larp-mode"><picture>
-    <source media="(min-width: 440px) and (max-width: 610px)" srcset="assets/links/larp.svg 0.7x">
-    <img src="assets/links/larp.svg" alt="Larp mode">
   </picture></a>
   <a href="#customize"><picture>
     <source media="(min-width: 440px) and (max-width: 610px)" srcset="assets/links/customize.svg 0.7x">
@@ -34,11 +34,32 @@
   <sub>Shown in <a href="#larp-mode">Larp mode</a> with the <a href="assets/fjord.png">fjord wallpaper</a>.</sub>
 </p>
 
-## Install
+## Install on Windows
+
+[Download PowerShell-Dotfiles-Setup.exe](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest/download/PowerShell-Dotfiles-Setup.exe) and open it. The wizard includes the dotfiles and uses [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) for missing tools. You can install without Git.
+
+1. Choose **Recommended** for PowerShell 7, Windows Terminal, Oh My Posh, Fastfetch, JetBrainsMono Nerd Font and acrylic blur. Choose **Custom** to pick components, add zoxide, uv or Python, or enable Larp mode.
+2. Select **Review changes**. Check the downloads and files, tick the confirmation box and select **Install**.
+3. Restart Windows Terminal and open a **PowerShell 7** tab. You should see your system details beside the globe.
+
+The executable is unsigned. [Release notes and SHA-256 checksum](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest) · [Preview setup](assets/setup.png) · [Build from source](Setup/README.md)
+
+<details>
+<summary>Change, update or uninstall a wizard installation</summary>
+
+Run setup again and choose **Modify** to change components, **Repair** to restore the bundled files or **Uninstall** to restore your previous files. To update, run the [latest installer](https://github.com/alvin-cmd/powershell-dotfiles/releases/latest/download/PowerShell-Dotfiles-Setup.exe) and choose **Update** when a newer version is available.
+
+Setup saves backups in `%LOCALAPPDATA%\PowerShellDotfiles\Backups` before replacing files. Uninstall keeps downloaded apps, fonts and backups. If you previously used the manual installer, rerun it to reconnect your checkout after uninstalling.
+
+</details>
+
+## Manual install
+
+Use this option if you want to manage the files in a Git checkout. Choose one installation method per Windows account.
 
 ### 1. Set up the tools
 
-Start with [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) and Git on Windows. These [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/install) commands also install Windows Terminal, Oh My Posh and Fastfetch for the look above. Skip any tools you already have.
+You need [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) and Git. The last three commands add the terminal, prompt and globe. Skip tools you already have.
 
 ```powershell
 winget install Microsoft.PowerShell
@@ -70,7 +91,7 @@ Open a new PowerShell tab. Fastfetch should show your system details beside the 
 
 ## Shell tools
 
-In a Git repository, Oh My Posh shows your branch and file changes. In a Node.js project, it also shows the Node version. A red `x` means the last command failed.
+With Git installed, Oh My Posh shows your branch and file changes inside a repository. In a Node.js project, it also shows the Node version. A red `x` means the last command failed.
 
 Here, `~1` means one file has unstaged edits. `+1` means one new file is staged for commit.
 
@@ -80,7 +101,7 @@ Here, `~1` means one file has unstaged edits. `+1` means one new file is staged 
 
 The profile enables UTF-8 and keeps your working directory when you duplicate a Terminal pane. It also loads Chocolatey’s profile if installed.
 
-To add zoxide and uv, run `winget install ajeetdsouza.zoxide astral-sh.uv` and open a new tab.
+Select optional tools under **Custom** in the wizard. For a manual install, run `winget install ajeetdsouza.zoxide astral-sh.uv` and open a new tab.
 
 | Command | What it does |
 | :--- | :--- |
@@ -93,7 +114,9 @@ To add zoxide and uv, run `winget install ajeetdsouza.zoxide astral-sh.uv` and o
 
 Fastfetch normally reports your PC’s hardware. **Larp mode** shows a [fictional workstation](.config/fastfetch/larp.jsonc) with a Threadripper CPU and 512 GiB of RAM. Both modes show your real Windows username and computer name.
 
-To use the sample specs, run the installer with `-Larp` and open a new tab.
+**Wizard** users can run setup again, select **Modify** and toggle **Larp mode** under **Appearance**. Keep Fastfetch selected.
+
+For a **manual install**, enable Larp mode with this command and open a new tab.
 
 ```powershell
 & "$HOME\dotfiles\install.ps1" -Force -Larp
@@ -109,7 +132,9 @@ Include `-SkipTerminalAppearance` on either command to preserve your Terminal se
 
 ## Customize
 
-Edit the files in `$HOME\dotfiles` and open a new tab to load your changes. The [hard links](https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions) require the checkout, your PowerShell profile and your configuration files to be on the same drive.
+With the **wizard**, edit `$PROFILE` and the selected files in `$HOME\.config`. The active Fastfetch file is always `fastfetch\config.jsonc`, even in Larp mode. Repairing or updating can replace local edits.
+
+With a **manual install**, edit the files in `$HOME\dotfiles`. The checkout and your profile must be on the same drive for [hard links](https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions) to work. Open a new tab to load changes.
 
 | File | What to change |
 | :--- | :--- |
@@ -120,7 +145,7 @@ Edit the files in `$HOME\dotfiles` and open a new tab to load your changes. The 
 | [earth.txt](.config/fastfetch/earth.txt) | ASCII globe in both modes |
 
 <details>
-<summary>Update an existing installation</summary>
+<summary>Update a manual installation</summary>
 
 Git can replace files when you pull changes. Rerun the installer to refresh the links. Add `-Larp` to stay in Larp mode.
 

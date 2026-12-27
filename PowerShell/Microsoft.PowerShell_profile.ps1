@@ -1,9 +1,11 @@
 # PowerShell setup.
 $configRoot = Join-Path $HOME ".config"
+#region Prompt
 $themePath = Join-Path $configRoot "oh-my-posh\star.omp.json"
 if ((Get-Command oh-my-posh -ErrorAction SilentlyContinue) -and (Test-Path $themePath)) {
     oh-my-posh init pwsh --config $themePath | Invoke-Expression
 }
+#endregion
 
 try {
     [Console]::InputEncoding = [System.Text.Encoding]::UTF8
@@ -23,10 +25,13 @@ if ($env:WT_SESSION -and (Test-Path Function:\prompt)) {
     }
 }
 
+#region Zoxide
 if (Get-Command zoxide -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { zoxide init powershell | Out-String })
 }
+#endregion
 
+#region Python
 # Prefer the newest Python installed by uv when one is available.
 $uvPythonRoot = Join-Path $env:APPDATA "uv\python"
 if (Test-Path $uvPythonRoot) {
@@ -43,25 +48,30 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
     Set-Alias py python
 }
 
-if ($env:WT_SESSION) {
-    Clear-Host
-}
-if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
-    fastfetch --config (Join-Path $configRoot "fastfetch\config.jsonc")
-}
-
 function venv {
     & "$PWD\.venv\Scripts\Activate.ps1"
 }
+#endregion
+
+if ($env:WT_SESSION) {
+    Clear-Host
+}
+#region Fastfetch
+if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
+    fastfetch --config (Join-Path $configRoot "fastfetch\config.jsonc")
+}
+#endregion
 
 $ChocolateyProfile = "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
 if (Test-Path $ChocolateyProfile) {
     Import-Module $ChocolateyProfile
 }
 
+#region Uv
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     uv generate-shell-completion powershell | Out-String | Invoke-Expression
 }
 if (Get-Command uvx -ErrorAction SilentlyContinue) {
     uvx --generate-shell-completion powershell | Out-String | Invoke-Expression
 }
+#endregion
