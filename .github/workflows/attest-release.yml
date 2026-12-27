@@ -1,0 +1,48 @@
+name: Attest installer release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (vX.Y.Z)
+        required: true
+      sha256:
+        description: SHA-256 of the reviewed installer before upload
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  attest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check both published files against the reviewed installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          SHA256: ${{ inputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          file=PowerShell-Dotfiles-Setup.exe
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "$file" -p "$file.sha256"
+          expected="${SHA256,,}  $file"
+          echo "$expected" | sha256sum --check --strict -
+          [[ "$(tr -d '\r' < "$file.sha256")" == "$expected" ]]
+
+      # This signs the release file hashes. It makes no claim about where they were built.
+      - name: Sign release checksums with Sigstore
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            PowerShell-Dotfiles-Setup.exe
+            PowerShell-Dotfiles-Setup.exe.sha256
+          predicate-type: https://in-toto.io/attestation/release/v0.1
+          predicate: '{"purl":"pkg:github/${{ github.repository }}@${{ inputs.tag }}"}'
